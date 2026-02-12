@@ -1,0 +1,101 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Only Up-style vertical climbing platformer conversion (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement an Only Up-style vertical climbing platformer loop (physics, collisions, upward camera, height scoring) inside GamePanel.tsx.",
+      "acceptanceCriteria": [
+        "Starting a run spawns the player on a starting platform and generates platforms above for continuous upward progression.",
+        "Player can move left/right and jump; gravity and platform collision allow landing on platforms.",
+        "Camera follows the player upward and the game ends when the player falls below a death line.",
+        "The HUD displays the current height and the run’s max height in meters (or equivalent height unit)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GamePanel.tsx",
+          "operation": "modify",
+          "description": "Refactor the canvas game loop to be a correct 2D game with upward camera scrolling (camera offset derived from player height), continuous platform generation above the visible area, platform cleanup below, and stable height calculation based on a stored run start Y (max height = max(startY - playerY)). Keep gravity/jump/left-right controls and landing collision. Ensure the death line is evaluated relative to the camera/viewport so the run ends when the player falls sufficiently below view."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Submit the run’s max height via the existing submitScore flow on game over only when authenticated, with clear messaging and safe error handling.",
+      "acceptanceCriteria": [
+        "If the user is authenticated, game over triggers a submitScore call with the run’s max height converted to an integer type compatible with the backend.",
+        "If the user is not authenticated, the game does not attempt to submit a score and clearly indicates that login is required to save scores.",
+        "Submitting a score does not crash the game UI; submission errors are surfaced in a user-readable English message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GamePanel.tsx",
+          "operation": "modify",
+          "description": "Ensure the game-over handler submits exactly once per run (guard against repeated calls across frames) and always converts the run max height to an integer bigint (e.g., BigInt(Math.floor(maxHeight))). When unauthenticated, skip submission and show a clear English message in the game-over overlay indicating login is required to save scores. Ensure submission failures are displayed in an English, user-readable alert without breaking gameplay UI."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Harden the submitScore mutation error reporting by normalizing thrown values into a user-readable English Error message (e.g., mapping unknown/actor errors into a safe string) while preserving the existing submitScore flow and query invalidation behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Update branding and user-facing copy across the app shell, home panel, and HTML title to describe an Only Up-style climbing game in English.",
+      "acceptanceCriteria": [
+        "The app title/branding and home page copy describe an Only Up-style climbing/parkour experience (no unrelated legacy game wording).",
+        "All user-facing strings are English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update/verify the document title and any remaining metadata-visible strings to match the Only Up-style climbing game branding in English."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update/verify header branding, navigation labels, and any remaining user-facing copy to consistently describe the Only Up-style vertical climbing game in English (removing any legacy wording if present)."
+        },
+        {
+          "path": "frontend/src/components/HomePanel.tsx",
+          "operation": "modify",
+          "description": "Update/verify the hero section and 'How to Play' instructions to clearly describe an Only Up-style climbing/platformer experience in English, aligning terms with the in-game HUD (height, best height, meters)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Use generated Only Up theme art assets (player, platform, background, logo) throughout the gameplay canvas and app shell with graceful fallbacks on load failure.",
+      "acceptanceCriteria": [
+        "The game attempts to load and render the player sprite, platform tile, and background image in the gameplay canvas.",
+        "The app shell (header/home hero) displays the Only Up logo from the generated assets folder.",
+        "If any asset fails to load, the game still renders with non-image fallbacks (e.g., shapes/gradients) and remains playable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GamePanel.tsx",
+          "operation": "modify",
+          "description": "Ensure the gameplay canvas loads and renders the generated art assets from frontend/public/assets/generated/onlyup-player.dim_128x128.png, frontend/public/assets/generated/onlyup-platform.dim_256x64.png, and frontend/public/assets/generated/onlyup-background.dim_1920x2160.png. Keep/strengthen non-image fallbacks (shape/gradient rendering) if any image fails to load so the game remains playable."
+        },
+        {
+          "path": "frontend/src/components/OnlyUpLogo.tsx",
+          "operation": "create",
+          "description": "Create a small logo component that renders frontend/public/assets/generated/onlyup-logo.dim_256x256.png and switches to a graceful non-image fallback (e.g., styled badge with English game name) on image load error. Use existing styling approaches; do not edit any files under frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace direct logo image usage with the new OnlyUpLogo component so the header branding uses frontend/public/assets/generated/onlyup-logo.dim_256x256.png and still displays a fallback if the image fails to load. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/HomePanel.tsx",
+          "operation": "modify",
+          "description": "Replace direct logo image usage with the new OnlyUpLogo component so the home hero uses frontend/public/assets/generated/onlyup-logo.dim_256x256.png and still displays a fallback if the image fails to load. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

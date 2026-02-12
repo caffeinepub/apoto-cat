@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Create an 'Only Up' style obstacle-climbing game (obby/parkour) as the new project direction.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- 2D cartoon player character sprite with a clear silhouette, warm color palette, transparent background (onlyup-player.dim_128x128.png)\n- 2D platform tile/segment sprite suitable for repeated platforms, transparent background (onlyup-platform.dim_256x64.png)\n- Tall vertical sky background with clouds and subtle depth, no text (onlyup-background.dim_1920x2160.png)\n- Simple game logo badge/mark, no text, warm palette, transparent background (onlyup-logo.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-an-only-up-style-vertical-climbing-platformer-in-frontend-src-components-gamepanel-tsx-the-player-jumps-between-platforms-while-the-camera-scrolls-upward-and-the-primary-run-score-is-the-maximum-height-reached",
+      "title": "Implement an Only Up-style vertical climbing platformer in `frontend/src/components/GamePanel.tsx`: the player jumps between platforms while the camera scrolls upward, and the primary run score is the maximum height reached.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-game-over-submit-the-run-s-max-height-as-an-integer-through-the-existing-submitscore-flow-preserving-the-behavior-of-only-submitting-when-the-user-is-authenticated-via-internet-identity",
+      "title": "On game over, submit the run’s max height (as an integer) through the existing `submitScore` flow, preserving the behavior of only submitting when the user is authenticated via Internet Identity.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-user-facing-copy-and-branding-in-frontend-src-app-tsx-frontend-src-components-homepanel-tsx-and-frontend-index-html-to-describe-an-only-up-style-climbing-game-with-all-user-facing-text-in-english",
+      "title": "Update user-facing copy and branding in `frontend/src/App.tsx`, `frontend/src/components/HomePanel.tsx`, and `frontend/index.html` to describe an Only Up-style climbing game, with all user-facing text in English.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-and-use-only-up-theme-static-art-assets-from-frontend-public-assets-generated-player-sprite-platform-tile-segment-vertical-sky-background-and-logo-and-ensure-the-gameplay-canvas-and-shell-ui-render-using-these-assets-with-graceful-fallbacks-if-an-image-fails-to-load",
+      "title": "Add and use Only Up theme static art assets from `frontend/public/assets/generated` (player sprite, platform tile/segment, vertical sky background, and logo), and ensure the gameplay canvas and shell UI render using these assets with graceful fallbacks if an image fails to load.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build an 'Only Up' style obstacle-climbing/parkour (obby) game prototype",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "3d",
+  "projectName": "Convert app into an Only Up-style vertical climbing platformer",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

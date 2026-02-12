@@ -1,0 +1,21 @@
+{
+  "backend/main.mo": "Motoko canister implementing user profile storage, access control checks, and best-score tracking with guarded queries and updates.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features to source files, components, and test IDs.",
+  "frontend-file-summaries.txt": "Prewritten summaries describing the purpose of various frontend source files and assets.",
+  "frontend/index.css": "Tailwind-based global styles defining warm-toned OKLCH CSS variables and dark-mode overrides.",
+  "frontend/index.html": "Minimal HTML entry point loading the React app and setting the Only Up Challenge page title.",
+  "frontend/src/App.tsx": "Main React shell with header, navigation, background art, authentication status, and home/game view switching.",
+  "frontend/src/components/AuthStatus.tsx": "Authentication widget showing principal info and login/logout controls using Internet Identity.",
+  "frontend/src/components/GamePanel.tsx": "Canvas-driven vertical climbing game with physics, platform generation, scoring, game-over flow, and authenticated score submission.",
+  "frontend/src/components/HomePanel.tsx": "Renders the main home screen with logo, play button, and authenticated best-score display using query hooks.",
+  "frontend/src/components/OnlyUpLogo.tsx": "Displays the Only Up logo image with size variants and falls back to a badge on load error.",
+  "frontend/src/components/PatPanel.tsx": "Empty placeholder component file.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages the backend actor based on Internet Identity, invalidating dependent queries when it changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides authentication context using Internet Identity, handling login, logout, and identity persistence.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for fetching and submitting user scores via the actor.",
+  "frontend/src/index.css": "Tailwind base styles and theme configuration with animations and custom OKLCH color variables.",
+  "frontend/src/main.tsx": "Initializes the app root with React Query and Internet Identity providers.",
+  "frontend/src/utils/urlParams.ts": "Utility helpers for reading, storing, and clearing URL and session parameters safely.",
+  "frontend/tailwind.config.js": "Tailwind configuration enabling plugins, custom colors, fonts, containers, and animations.",
+  "project_state.json": "Stores project configuration for an Only Up-style climbing game, including features, asset requirements, and pending requests. It defines project metadata and current implementation state used for build planning."
+}

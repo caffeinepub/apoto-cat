@@ -1,2 +1,3 @@
-# apoto-cat
-Exported from Caffeine project: Convert app into an Only Up-style vertical climbing platformer
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

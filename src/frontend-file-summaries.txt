@@ -1,0 +1,13 @@
+{
+  "frontend/src/config.ts": "Configuration loader that fetches environment variables from env.json and creates backend actors with proper Internet Identity derivation origin support.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for best score fetching and score submission with proper actor-availability gating, cache invalidation, and normalized error handling that converts all error types to user-readable English messages.",
+  "frontend/src/components/AuthStatus.tsx": "Authentication status component displaying login/logout buttons and showing the user's principal when authenticated.",
+  "frontend/src/components/PatPanel.tsx": "Placeholder component showing that the pat feature is temporarily unavailable, directing users to try the game instead.",
+  "frontend/src/App.tsx": "Main app component with responsive header navigation, updated branding for Only Up Challenge using the new OnlyUpLogo component with fallback support, and dynamic UTM tracking in footer.",
+  "frontend/src/index.css": "Global styles with warm amber/honey OKLCH color palette (avoiding blue/purple) for both light and dark modes, plus custom fade-in and zoom-in animations.",
+  "frontend/tailwind.config.js": "Tailwind configuration with warm amber theme tokens, slightly reduced border radius (0.75rem), and extended color system matching the new design direction.",
+  "frontend/src/components/GamePanel.tsx": "Canvas-based 2D vertical climbing platformer with jump physics, platform collision detection, upward-scrolling camera, procedural platform generation, height-based scoring tracked from run start position, death line detection, single-submission guard per run, authentication-aware score submission with clear messaging, and proper image loading fallbacks.",
+  "frontend/src/components/HomePanel.tsx": "Landing page component with hero section featuring Only Up branding via OnlyUpLogo component, best height display with authentication-aware empty states, prominent \"Start Climbing\" CTA, and game instructions focused on vertical platforming mechanics.",
+  "frontend/index.html": "HTML entry point with updated title \"Only Up Challenge\" for the vertical climbing platformer game.",
+  "frontend/src/components/OnlyUpLogo.tsx": "Logo component that displays the Only Up game logo image with graceful fallback to a styled badge when the image fails to load, supporting multiple size variants."
+}

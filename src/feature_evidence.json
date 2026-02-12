@@ -1,0 +1,86 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-an-only-up-style-vertical-climbing-platformer-in-frontend-src-components-gamepanel-tsx-the-player-jumps-between-platforms-while-the-camera-scrolls-upward-and-the-primary-run-score-is-the-maximum-height-reached",
+      "featureTitle": "Implement an Only Up-style vertical climbing platformer in `frontend/src/components/GamePanel.tsx`: the player jumps between platforms while the camera scrolls upward, and the primary run score is the maximum height reached.",
+      "files": [
+        "frontend/src/components/GamePanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-on-game-over-submit-the-run-s-max-height-as-an-integer-through-the-existing-submitscore-flow-preserving-the-behavior-of-only-submitting-when-the-user-is-authenticated-via-internet-identity",
+      "featureTitle": "On game over, submit the run’s max height (as an integer) through the existing `submitScore` flow, preserving the behavior of only submitting when the user is authenticated via Internet Identity.",
+      "files": [
+        "frontend/src/components/GamePanel.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-user-facing-copy-and-branding-in-frontend-src-app-tsx-frontend-src-components-homepanel-tsx-and-frontend-index-html-to-describe-an-only-up-style-climbing-game-with-all-user-facing-text-in-english",
+      "featureTitle": "Update user-facing copy and branding in `frontend/src/App.tsx`, `frontend/src/components/HomePanel.tsx`, and `frontend/index.html` to describe an Only Up-style climbing game, with all user-facing text in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HomePanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-and-use-only-up-theme-static-art-assets-from-frontend-public-assets-generated-player-sprite-platform-tile-segment-vertical-sky-background-and-logo-and-ensure-the-gameplay-canvas-and-shell-ui-render-using-these-assets-with-graceful-fallbacks-if-an-image-fails-to-load",
+      "featureTitle": "Add and use Only Up theme static art assets from `frontend/public/assets/generated` (player sprite, platform tile/segment, vertical sky background, and logo), and ensure the gameplay canvas and shell UI render using these assets with graceful fallbacks if an image fails to load.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GamePanel.tsx",
+        "frontend/src/components/HomePanel.tsx",
+        "frontend/src/components/OnlyUpLogo.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
